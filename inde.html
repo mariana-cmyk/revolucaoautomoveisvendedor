@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>REVOLUÇÃO AUTOMÓVEIS - Trilha para Vendedor</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #000;
+        }
+        .module-card:hover {
+            border-color: #2563eb; /* blue-600 */
+            box-shadow: 0 0 20px rgba(37, 99, 235, 0.2);
+        }
+        .progress-line {
+            background: linear-gradient(to bottom, #2563eb 0%, rgba(37, 99, 235, 0.1) 100%);
+        }
+    </style>
+</head>
+<body class="min-h-screen text-gray-100 flex flex-col items-center py-10 px-4 sm:px-6">
+
+    <!-- Container Central -->
+    <main class="w-full max-w-3xl">
+        
+        <!-- Cabeçalho -->
+        <header class="text-center mb-12">
+            <div class="mb-8 flex flex-col items-center">
+                <!-- Logotipo em Texto (Azul e Branco) -->
+                <div class="bg-blue-600 text-white px-6 py-3 rounded-lg shadow-xl mb-4 border-2 border-white/20">
+                    <span class="text-2xl font-black tracking-tighter uppercase">Revolução</span>
+                    <span class="text-2xl font-light tracking-widest uppercase ml-1 border-l pl-2 border-white/30">Automóveis</span>
+                </div>
+            </div>
+            
+            <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-white mb-2">
+                Trilha para <span class="text-blue-500">Vendedor</span>
+            </h1>
+            
+            <!-- Subtítulo Especialista -->
+            <div class="flex items-center justify-center gap-2 mb-4">
+                <span class="h-px w-8 bg-blue-600/50"></span>
+                <p class="text-blue-400 font-medium tracking-wide uppercase text-sm">
+                    Especialista Mariana Pisciottano
+                </p>
+                <span class="h-px w-8 bg-blue-600/50"></span>
+            </div>
+
+            <p class="text-gray-400 text-lg max-w-md mx-auto">
+                Capacitação exclusiva para a equipe comercial <span class="text-white font-semibold">Revolução Automóveis</span>.
+            </p>
+        </header>
+
+        <!-- Lista de Módulos -->
+        <div id="modules-list" class="relative">
+            <!-- Os módulos serão inseridos aqui via JS -->
+        </div>
+
+        <!-- Rodapé de Apoio -->
+        <footer class="mt-16 text-center text-gray-500 text-sm">
+            <p>© 2024 Revolução Automóveis. Excelência em Atendimento.</p>
+        </footer>
+    </main>
+
+    <!-- Modal de Feedback (Azul) -->
+    <div id="modal-feedback" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-gray-900 border border-blue-600 p-8 rounded-2xl max-w-sm w-full text-center shadow-2xl">
+            <div class="w-16 h-16 bg-blue-600/20 text-blue-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                <i data-lucide="play-circle" class="w-8 h-8"></i>
+            </div>
+            <h2 class="text-xl font-bold text-white mb-2">Módulo Iniciado!</h2>
+            <p id="modal-text" class="text-gray-400 mb-6"></p>
+            <button onclick="closeModal()" class="w-full py-3 px-6 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl transition-all active:scale-95 shadow-lg shadow-blue-600/20">
+                Continuar na Trilha
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const modulos = [
+            {
+                titulo: "Fundamentos e Pré-Venda",
+                descricao: "A base teórica e a preparação mental necessária para o sucesso comercial.",
+                link: "https://g30educacaoautomotiva.curseduca.pro/m/lessons/g30-class-programa-g30?classId=2387",
+                icon: "book-open"
+            },
+            {
+                titulo: "Investigando o Lead",
+                descricao: "Técnicas de qualificação para transformar contatos frios em vendas garantidas.",
+                link: "https://g30educacaoautomotiva.curseduca.pro/m/lessons/vendedor-turbo-programa-g30?classId=2472",
+                icon: "search"
+            },
+            {
+                titulo: "Quebra de Objeções",
+                descricao: "Transforme o 'não' em oportunidade usando gatilhos mentais e argumentos sólidos.",
+                link: "https://g30educacaoautomotiva.curseduca.pro/m/lessons/vendedor-turbo-programa-g30?classId=2407",
+                icon: "shield-alert"
+            },
+            {
+                titulo: "Fechamento Híbrido",
+                descricao: "Roteiros práticos para fechamento de vendas tanto no presencial quanto no online.",
+                link: "https://g30educacaoautomotiva.curseduca.pro/m/lessons/vendedor-turbo-programa-g30?classId=2380",
+                icon: "handshake"
+            },
+            {
+                titulo: "Posicionamento Digital",
+                descricao: "Construa autoridade nas redes sociais e atraia clientes de forma orgânica.",
+                link: "https://g30educacaoautomotiva.curseduca.pro/m/lessons/vendedor-turbo-programa-g30?classId=2221",
+                icon: "smartphone"
+            }
+        ];
+
+        function renderModules() {
+            const list = document.getElementById('modules-list');
+            list.innerHTML = '';
+
+            modulos.forEach((mod, index) => {
+                const isLast = index === modulos.length - 1;
+                
+                const moduleHtml = `
+                    <div class="flex group">
+                        <!-- Linha de Progresso Lateral (Azul) -->
+                        <div class="flex flex-col items-center mr-4 sm:mr-8">
+                            <div class="w-10 h-10 rounded-full bg-blue-600 flex items-center justify-center text-white font-extrabold z-10 shadow-lg shadow-blue-600/30">
+                                ${index + 1}
+                            </div>
+                            ${!isLast ? `<div class="w-1 flex-grow progress-line my-2 opacity-30"></div>` : ''}
+                        </div>
+
+                        <!-- Card do Conteúdo -->
+                        <div class="flex-grow pb-10">
+                            <div class="module-card bg-gray-900 border border-gray-800 p-6 rounded-2xl transition-all duration-300 cursor-pointer" 
+                                 onclick="handleModuleClick('${mod.link}', '${mod.titulo}')">
+                                <div class="flex items-start justify-between">
+                                    <div class="flex-grow pr-4">
+                                        <div class="flex items-center gap-2 mb-2">
+                                            <i data-lucide="${mod.icon}" class="w-4 h-4 text-blue-400"></i>
+                                            <span class="text-xs font-semibold text-blue-400 uppercase tracking-widest">Passo ${index + 1}</span>
+                                        </div>
+                                        <h3 class="text-xl font-bold text-white mb-2 group-hover:text-blue-400 transition-colors">${mod.titulo}</h3>
+                                        <p class="text-gray-400 text-sm leading-relaxed">${mod.descricao}</p>
+                                    </div>
+                                    <div class="flex-shrink-0 bg-gray-800 p-3 rounded-xl text-gray-400 group-hover:bg-blue-600 group-hover:text-white transition-all">
+                                        <i data-lucide="chevron-right" class="w-6 h-6"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                list.insertAdjacentHTML('beforeend', moduleHtml);
+            });
+
+            lucide.createIcons();
+        }
+
+        function handleModuleClick(link, title) {
+            window.open(link, '_blank');
+            const modal = document.getElementById('modal-feedback');
+            const text = document.getElementById('modal-text');
+            text.innerText = `Você foi direcionado para o conteúdo "${title}" da Revolução Automóveis. Bons estudos!`;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('modal-feedback');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        window.onload = renderModules;
+    </script>
+</body>
+</html>
